@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top, #ffb3c6, #590d22);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.glow{
+  position:absolute;
+  width:120%;
+  height:120%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%);
+  animation:pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:24px;
+  width:100%;
+  max-width:420px;
+  color:white;
+}
+
+h1{
+  font-size:26px;
+  min-height:64px;
+  margin-bottom:36px;
+  letter-spacing:0.5px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+button{
+  border:none;
+  padding:16px 28px;
+  font-size:18px;
+  border-radius:50px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+  color:white;
+  box-shadow:0 0 25px rgba(255,77,109,0.6);
+}
+
+#noBtn{
+  background:rgba(255,255,255,0.9);
+  color:#ff4d6d;
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  bottom:-30px;
+  font-size:22px;
+  animation:floatUp linear forwards;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:1;}
+  to{transform:translateY(-120vh) scale(1.8);opacity:0;}
+}
+
+/* Explosion */
+.explode{
+  animation:explode 0.9s ease forwards;
+}
+
+@keyframes explode{
+  0%{transform:scale(1);opacity:1;}
+  100%{transform:scale(1.4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+  <h1 id="text"></h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<script>
+const textEl = document.getElementById("text");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const message = "Will you be my Valentine? 💖";
+let index = 0;
+
+// Typing effect
+function typeText(){
+  if(index < message.length){
+    textEl.textContent += message.charAt(index);
+    index++;
+    setTimeout(typeText, 70);
+  }
+}
+typeText();
+
+// Floating hearts
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = Math.random() > 0.5 ? "💖" : "💗";
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.animationDuration = 3 + Math.random()*2 +"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},350);
+
+// YES click
+yesBtn.addEventListener("click",()=>{
+  textEl.textContent = "Yay… 💕";
+  yesBtn.classList.add("explode");
+  noBtn.classList.add("explode");
+
+  setTimeout(()=>{
+    window.location.href =
+    "https://wa.me/6282236267426?text=ya%20aku%20mau%20jadi%20Valentin%20kamu";
+  },1100);
+});
+
+// NO dodge
+noBtn.addEventListener("click",()=>{
+  textEl.textContent = "Eh… jangan gitu 😏";
+  const x = Math.random()*220 - 110;
+  const y = Math.random()*160 - 80;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+</script>
+
+</body>
+</html>
